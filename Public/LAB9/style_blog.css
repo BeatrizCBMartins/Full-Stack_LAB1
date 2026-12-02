@@ -29,3 +29,20 @@ form {
 .texto {
     font-size: 15px;
 }
+
+#link {
+    display: flex;
+    justify-content: space-evenly;
+    font-size: 14pt;
+    color: black;
+    font-family:'Arial Narrow Bold';
+    padding: 10px;
+}
+
+div a:visited {
+    color: rgb(205, 43, 226);
+}
+
+div a:hover {
+    color: rgb(140, 69, 255);
+}

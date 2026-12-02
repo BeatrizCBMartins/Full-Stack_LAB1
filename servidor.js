@@ -7,6 +7,10 @@ const console = require ("console");
 
 let app = express();
 app.use(express.static("./Public"));
+app.use(bodyParser.urlencoded({extended: false }))
+app.use(bodyParser.json())
+app.set('view engine', 'ejs');
+app.set('views', './views');
 
 
 let server = http.createServer(app);
@@ -24,26 +28,44 @@ let usuarios = dbo.collection("posts");
 ///////////////////////////////
 
 app.get("/cadastrar", function(req, res){
-    let nome = req.query.nome;
-    let email = req.query.email;
-    let senha = req.query.senha;
+    let dbo = client.db("LAB8");
+    let usuarios = dbo.collection("usuarios");
 
-    console.log(nome, email, senha);
-});
+    var data = {
+        nome: req.query.nome,
+        email: req.query.email,
+        senha: req.query.senha
+    };
+    usuarios.insertOne(data, function (err) {
+      if (err) {
+        console.log(err);
+        res.render('resposta_usuario.ejs', {resposta: "Erro ao cadastrar usuário!"})
+      } else {
+          res.render('resposta_usuario.ejs', {resposta: "Usuário cadastrado com sucesso!"})        
+      };
+    });
+  });
 
-app.get("/login", function(req, res){
-    let nome = req.query.nome;
-    let email = req.query.email;
-    let senha = req.query.senha;
-    let status_ok = "Login correto!";
-    let status_erro = "Login incorreto!";
 
-    if (nome == cadastrar(nome) && email == cadastrar(email) && senha == cadastrar(senha)) {
-        res.render("resposta.ejs", {status: status_ok});
-    } else {
-        res.render("resposta.ejs", {status: status_erro});
-    }
-});
+  app.post("/login", function(req, res){
+    let dbo = client.db("LAB8");
+    let usuarios = dbo.collection("usuarios");
+
+    let db_email = req.body.email;
+    let db_senha = req.body.senha;
+
+    let data = {email: db_email, senha: db_senha};
+
+    usuarios.find(data).toArray(function(err, items){
+      if (err) {
+        res.render('resposta.ejs', {status: "Erro!"})
+      } else if(items.length == 0) {
+          res.render('resposta.ejs', {status: "Usuário ou senha não encontrado!"})
+      } else {
+          res.render('resposta.ejs', {status: "Usuário logado com sucesso!"})
+      }
+    })
+  });
 
 //////////////////////////////
 
