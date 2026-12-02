@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Carros Disponíveis</title>
+    <meta charset="utf-8">
+    <link href="/LAB10/style_carros.css" rel="stylesheet">
+  </head>
+  
+  <body>
+    <div id="link">
+      <a href="../LAB 1/index_lab1.html">Home</a>
+      <a href="../index.html">Projetos</a>
+      <a href="/cadastro_lab10">Cadastrar Usuário</a>
+      <a href="/login_lab10">Login</a>
+      <a href="/gerenciar_carros">Gerenciar Carros</a>
+    </div>
+
+    <div id="centralizar">
+      <h1>Carros Disponíveis</h1>
+
+      <% if (aviso) { %>
+        <p class="esgotado"><%= aviso %></p>
+      <% } %>
+
+      <% if (itens.length === 0) { %>
+        <p>Nenhum carro cadastrado no momento.</p>
+      <% } %>
+
+      <% for (let i = 0; i < itens.length; i++) { %>
+        <div class="carro-box">
+          <p><strong>Marca:</strong> <%= itens[i].Marca %></p>
+          <p><strong>Modelo:</strong> <%= itens[i].Modelo %></p>
+          <p><strong>Ano:</strong> <%= itens[i].Ano %></p>
+
+          <% if (Number(itens[i].Qtde_disponivel) == 0) { %>
+            <p class="esgotado">Esgotado</p>
+          <% } else { %>
+            <p><strong>Quantidade disponível:</strong> <%= itens[i].Qtde_disponivel %></p>
+          <% } %>
+        </div>
+      <% } %>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Gerência de Carros</title>
+        <meta charset="utf-8">
+        <link href="/LAB10/style_carros.css" rel="stylesheet">
+    </head>
+
+    <body>
+        <div id="link">
+            <a href="../LAB 1/index_lab1.html">Home</a>
+            <a href="../index.html">Projetos</a>
+            <a href="/cadastro_lab10">Cadastrar Usuário</a>
+            <a href="/login_lab10">Login</a>
+            <a href="/carros">Carros Disponíveis</a>
+        </div>
+
+        <div id="centralizar">
+            <h1>Gerência de Carros</h1>
+
+            <h2>Cadastrar Novo Carro</h2>
+            <form action="/cadastrar_carro" method="post">
+            <p>Marca:</p>
+            <input type="text" name="Marca" required>
+
+            <p>Modelo:</p>
+            <input type="text" name="Modelo" required>
+
+            <p>Ano:</p>
+            <input type="number" name="Ano" required>
+
+            <p>Quantidade disponível:</p>
+            <input type="number" name="Qtde_disponivel" min="0" required>
+
+            <br><br>
+            <input type="submit" value="Cadastrar">
+            </form>
+
+            <hr>
+
+            <h2>Atualizar Carro</h2>
+            <form action="/atualizar_carro" method="post">
+            <p>Marca (para localizar):</p>
+            <input type="text" name="Marca" required>
+
+            <p>Modelo (para localizar):</p>
+            <input type="text" name="Modelo" required>
+
+            <p>Novo Ano:</p>
+            <input type="number" name="Ano" required>
+
+            <p>Nova Qtde_disponivel:</p>
+            <input type="number" name="Qtde_disponivel" min="0" required>
+
+            <br><br>
+            <input type="submit" value="Atualizar">
+            </form>
+
+            <hr>
+
+            <h2>Remover Carro</h2>
+            <form action="/remover_carro" method="post">
+            <p>Marca:</p>
+            <input type="text" name="Marca" required>
+
+            <p>Modelo:</p>
+            <input type="text" name="Modelo" required>
+
+            <br><br>
+            <input type="submit" value="Remover">
+            </form>
+
+            <hr>
+
+            <h2>Carros Cadastrados e Venda</h2>
+            <% if (itens.length === 0) { %>
+            <p>Nenhum carro cadastrado até agora.</p>
+            <% } %>
+
+            <% for (let i = 0; i < itens.length; i++) { %>
+            <div class="carro-box">
+                <p><strong>Marca:</strong> <%= itens[i].Marca %></p>
+                <p><strong>Modelo:</strong> <%= itens[i].Modelo %></p>
+                <p><strong>Ano:</strong> <%= itens[i].Ano %></p>
+
+                <% if (Number(itens[i].Qtde_disponivel) == 0) { %>
+                <p class="esgotado">Esgotado</p>
+                <% } else { %>
+                <p><strong>Quantidade disponível:</strong> <%= itens[i].Qtde_disponivel %></p>
+                <form action="/vender_carro" method="post">
+                    <input type="hidden" name="Marca" value="<%= itens[i].Marca %>">
+                    <input type="hidden" name="Modelo" value="<%= itens[i].Modelo %>">
+                    <input type="submit" value="Vender">
+                </form>
+                <% } %>
+            </div>
+            <% } %>
+        </div>
+    </body>
+</html>

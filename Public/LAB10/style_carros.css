@@ -1,0 +1,20 @@
+body {
+  background-color: #ebceff;
+  text-align: center;
+  margin: 0;
+  padding: 20px;
+}
+
+#centralizar {
+  width: 70%;
+  margin: 0 auto;
+}
+
+#link {
+  margin-bottom: 15px;
+}
+
+#link a {
+  margin-right: 15px;
+  text-decoration: none;
+}

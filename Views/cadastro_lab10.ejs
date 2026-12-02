@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+
+    <head>
+        <title>Cadastro de Usuário</title>
+        <meta charset="utf-8">
+        <link href="/LAB10/style_carros.css" rel="stylesheet">
+    </head>
+    
+    <body>
+        <div id="link">
+            <a href="../LAB 1/index_lab1.html">Home</a>
+            <a href="../index.html">Projetos</a>
+            <a href="/login_lab10">Login</a>
+            <a href="/carros">Carros</a>
+            <a href="/gerenciar_carros">Gerenciar Carros</a>
+        </div>
+
+        <div id="centralizar">
+            <h1>Cadastro de Usuário</h1>
+
+            <% if (resposta) { %>
+            <p><strong><%= resposta %></strong></p>
+            <% } %>
+
+            <form action="/cadastrar_usuario_lab10" method="post">
+            <p>Nome:</p>
+            <input type="text" name="Nome" required>
+
+            <p>Login:</p>
+            <input type="text" name="Login" required>
+
+            <p>Senha:</p>
+            <input type="password" name="Senha" required>
+
+            <br><br>
+            <input type="submit" value="Cadastrar">
+            </form>
+        </div>
+    </body>
+</html>
