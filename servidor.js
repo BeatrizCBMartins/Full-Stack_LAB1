@@ -57,7 +57,7 @@ app.get("/blog", function(req, res){
 });
 
 app.get("/criar", function(req, res){
-    res.redirect("/LAB 9/criar_post.html");
+    res.redirect("/LAB9/criar_post.html");
 });
 
 app.get("/cadastrar_post", function(req, res){
@@ -73,7 +73,7 @@ app.get("/cadastrar_post", function(req, res){
         console.log(err);
         res.render('resposta_usuario.ejs', {resposta: "Erro ao cadastrar post!"})
       } else {
-            let data = {}
+            let data = {} // em branco pq quero pegar tudo
             posts.find(data).toArray(function(err, itens) {
             res.render('blog.ejs', {itens});        
         });
